@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "fetchedAt": "2026-12-08T11:38:27Z",
+  "fetchedAt": "2026-12-15T11:33:02Z",
   "source": "espn",
-  "lastCompletedWeek": 13,
+  "lastCompletedWeek": 14,
   "games": [
     { "week": 1, "gameId": "401872656", "away": "NE", "home": "SEA", "awayScore": 10, "homeScore": 13, "winner": "SEA", "loser": "NE", "tie": false },
     { "week": 1, "gameId": "401872657", "away": "SF", "home": "LAR", "awayScore": 27, "homeScore": 7, "winner": "SF", "loser": "LAR", "tie": false },
@@ -196,6 +196,21 @@
     { "week": 13, "gameId": "401873105", "away": "BUF", "home": "NE", "awayScore": 24, "homeScore": 26, "winner": "NE", "loser": "BUF", "tie": false },
     { "week": 13, "gameId": "401873106", "away": "CAR", "home": "MIN", "awayScore": 17, "homeScore": 30, "winner": "MIN", "loser": "CAR", "tie": false },
     { "week": 13, "gameId": "401873107", "away": "HOU", "home": "PIT", "awayScore": 10, "homeScore": 13, "winner": "PIT", "loser": "HOU", "tie": false },
-    { "week": 13, "gameId": "401873108", "away": "DAL", "home": "SEA", "awayScore": 10, "homeScore": 36, "winner": "SEA", "loser": "DAL", "tie": false }
+    { "week": 13, "gameId": "401873108", "away": "DAL", "home": "SEA", "awayScore": 10, "homeScore": 36, "winner": "SEA", "loser": "DAL", "tie": false },
+    { "week": 14, "gameId": "401873109", "away": "MIN", "home": "NE", "awayScore": 10, "homeScore": 9, "winner": "MIN", "loser": "NE", "tie": false },
+    { "week": 14, "gameId": "401873110", "away": "ATL", "home": "CLE", "awayScore": 13, "homeScore": 27, "winner": "CLE", "loser": "ATL", "tie": false },
+    { "week": 14, "gameId": "401873111", "away": "CHI", "home": "MIA", "awayScore": 29, "homeScore": 23, "winner": "CHI", "loser": "MIA", "tie": false },
+    { "week": 14, "gameId": "401873112", "away": "DEN", "home": "NYJ", "awayScore": 24, "homeScore": 22, "winner": "DEN", "loser": "NYJ", "tie": false },
+    { "week": 14, "gameId": "401873113", "away": "HOU", "home": "WSH", "awayScore": 19, "homeScore": 22, "winner": "WSH", "loser": "HOU", "tie": false },
+    { "week": 14, "gameId": "401873114", "away": "IND", "home": "PHI", "awayScore": 27, "homeScore": 0, "winner": "IND", "loser": "PHI", "tie": false },
+    { "week": 14, "gameId": "401873115", "away": "NO", "home": "CAR", "awayScore": 35, "homeScore": 52, "winner": "CAR", "loser": "NO", "tie": false },
+    { "week": 14, "gameId": "401873116", "away": "TB", "home": "BAL", "awayScore": 33, "homeScore": 32, "winner": "TB", "loser": "BAL", "tie": false },
+    { "week": 14, "gameId": "401873117", "away": "TEN", "home": "DET", "awayScore": 24, "homeScore": 31, "winner": "DET", "loser": "TEN", "tie": false },
+    { "week": 14, "gameId": "401873118", "away": "LAC", "home": "LV", "awayScore": 41, "homeScore": 18, "winner": "LAC", "loser": "LV", "tie": false },
+    { "week": 14, "gameId": "401873119", "away": "KC", "home": "CIN", "awayScore": 20, "homeScore": 30, "winner": "CIN", "loser": "KC", "tie": false },
+    { "week": 14, "gameId": "401873120", "away": "LAR", "home": "SF", "awayScore": 12, "homeScore": 27, "winner": "SF", "loser": "LAR", "tie": false },
+    { "week": 14, "gameId": "401873121", "away": "NYG", "home": "SEA", "awayScore": 10, "homeScore": 38, "winner": "SEA", "loser": "NYG", "tie": false },
+    { "week": 14, "gameId": "401873122", "away": "BUF", "home": "GB", "awayScore": 40, "homeScore": 37, "winner": "BUF", "loser": "GB", "tie": false },
+    { "week": 14, "gameId": "401873123", "away": "PIT", "home": "JAX", "awayScore": 9, "homeScore": 27, "winner": "JAX", "loser": "PIT", "tie": false }
   ]
 }
