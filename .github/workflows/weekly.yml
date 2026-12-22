@@ -31,7 +31,7 @@ jobs:
     outputs:
       # Email only on the run that commits a new week (or when asked to), so
       # the backup runs don't send duplicates.
-      send_email: ${{ steps.commit.outputs.changed == 'true' || inputs.send_email == true }}
+      send_email: ${{ steps.shot.outcome == 'success' && (steps.commit.outputs.changed == 'true' || inputs.send_email == true) }}
       week: ${{ steps.commit.outputs.week }}
     steps:
       - uses: actions/checkout@v5
@@ -68,15 +68,22 @@ jobs:
       - run: npm run build
 
       # Saved into dist/, so it deploys with the site and the email can show it.
+      # Uses the runner's own Chrome: installing Playwright's browser pulls apt
+      # packages, and a slow Ubuntu mirror once stalled that for 10+ minutes.
+      # A failed screenshot never blocks the standings; that week sends no email.
       - name: Screenshot the leaderboard
-        run: |
-          npx playwright install --with-deps chromium
-          node scripts/screenshot.js
+        id: shot
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: node scripts/screenshot.js
 
       - uses: actions/upload-artifact@v4
         with:
           name: leaderboard
           path: dist/leaderboard.png
+          if-no-files-found: ignore
 
       - uses: actions/upload-pages-artifact@v4
         with:

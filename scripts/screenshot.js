@@ -6,7 +6,8 @@ import { chromium } from 'playwright';
 const OUT = 'dist/leaderboard.png';
 
 const server = await preview({ root: '.', server: { port: 4329 }, logLevel: 'warn' });
-const browser = await chromium.launch();
+// In CI, PLAYWRIGHT_CHANNEL=chrome uses the runner's installed Chrome.
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 try {
   const page = await browser.newPage({
     viewport: { width: 760, height: 800 },
