@@ -8,6 +8,11 @@ on:
     # a run recomputes identical output and makes no commit.
     - cron: '17 9-14 * * 2'
   workflow_dispatch:
+    inputs:
+      send_email:
+        description: Email the leaderboard even if nothing changed
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -23,6 +28,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      # Email only on the run that commits a new week (or when asked to), so
+      # the backup runs don't send duplicates.
+      send_email: ${{ steps.commit.outputs.changed == 'true' || inputs.send_email == true }}
+      week: ${{ steps.commit.outputs.week }}
     steps:
       - uses: actions/checkout@v5
 
@@ -39,19 +49,34 @@ jobs:
         run: npm run update
 
       - name: Commit data if changed
-        if: github.event_name != 'push'
+        id: commit
         run: |
+          week=$(node -p "require('./data/standings.json').throughWeek")
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = push ]; then exit 0; fi
           git add data/results.json data/standings.json
           if git diff --cached --quiet; then
             echo "No change in data."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Standings through Week $(node -p "require('./data/standings.json').throughWeek")"
+            git commit -m "Standings through Week $week"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - run: npm run build
+
+      # Saved into dist/, so it deploys with the site and the email can show it.
+      - name: Screenshot the leaderboard
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/screenshot.js
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard
+          path: dist/leaderboard.png
 
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -66,3 +91,35 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Needs repo secrets GMAIL_USER, GMAIL_APP_PASSWORD and MAIL_TO
+  # (comma-separated). The repo is public, so addresses stay out of the code.
+  email:
+    needs: [build, deploy]
+    if: needs.build.outputs.send_email == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://christianlcurry.github.io/traky-wins-poll/
+      WEEK: ${{ needs.build.outputs.week }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: leaderboard
+
+      - uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          from: Traky Wins Poll <${{ secrets.GMAIL_USER }}>
+          to: ${{ secrets.MAIL_TO }}
+          subject: Traky Wins Poll standings through Week ${{ env.WEEK }}
+          # The ?week=... makes each email fetch a fresh image, not a cached one.
+          html_body: |
+            <p style="font:15px Arial,sans-serif">Standings through Week ${{ env.WEEK }}. Tap the image for the full site.</p>
+            <a href="${{ env.SITE }}"><img src="${{ env.SITE }}leaderboard.png?week=${{ env.WEEK }}-${{ github.run_id }}" width="600" alt="Traky Wins Poll standings through Week ${{ env.WEEK }}" style="max-width:100%;height:auto;border:0"></a>
+            <p style="font:15px Arial,sans-serif"><a href="${{ env.SITE }}">${{ env.SITE }}</a></p>
+          body: "Standings through Week ${{ env.WEEK }}: ${{ env.SITE }}"
+          attachments: leaderboard.png

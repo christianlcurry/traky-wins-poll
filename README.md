@@ -13,7 +13,8 @@ A GitHub Action ([.github/workflows/weekly.yml](.github/workflows/weekly.yml)) r
 1. Fetches every 2026 regular-season result from ESPN (nflverse as a fallback)
 2. Recomputes the whole season from Week 1
 3. Commits `data/results.json` and `data/standings.json` if anything changed
-4. Builds the Astro site and deploys it to GitHub Pages
+4. Builds the Astro site, screenshots the leaderboard to `leaderboard.png`, and deploys both to GitHub Pages
+5. If a new week was committed, emails the screenshot (linked to the site) from chris@shortorderdigital.com to everyone in the `MAIL_TO` secret
 
 A missed or failed week fixes itself on the next run.
 
@@ -24,6 +25,8 @@ A missed or failed week fixes itself on the next run.
 | Re-run now | Actions tab → *Update standings and deploy* → **Run workflow** |
 | See where a point came from | `data/results.json`, one row per completed game |
 | Undo a bad update | `git revert` the "Standings through Week N" commit and push |
+| Change who gets the email | Settings → Secrets and variables → Actions → edit `MAIL_TO` (comma-separated) |
+| Resend this week's email | **Run workflow** with *Email the leaderboard even if nothing changed* ticked |
 | New season | Update `data/rosters.json` (season + teams, using ESPN abbreviations) |
 
 ## Local development
